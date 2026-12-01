@@ -4,6 +4,10 @@ image: "../Images/spore.jpg"
 links:
   - label: Estimate Area using a Grid 
     url: "https://mjoc.github.io/VibeCoded/grid_area.html"
+  - label: JEPA demo pt 1
+    url: "https://github.com/mjoc/ai_noodles/blob/main/jepa_basics/jepa_platonic_demo.ipynb"
+  - label: JEPA demo pt 2
+    url: "https://github.com/mjoc/ai_noodles/blob/main/jepa_basics/jepa_platonic_inference.ipynb"
 
 output:
   postcards::jolla_blue

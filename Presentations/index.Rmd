@@ -1,0 +1,18 @@
+---
+title: "Presentations"
+image: "spore.jpg"
+links:
+  - label: Boosting - An overview
+    url: "https://mjoc.github.io/Presentations/boosting.html"
+  - label: MARS - Multivariate Adaptive Regression Splines 
+    url: "MARS.html"
+  - label: Metrics - choosing a good metric  
+    url: "cyom.html"
+  - label: "JEPA - a little introduction"
+    url: "jepa_talk.html"
+output:
+  postcards::jolla_blue
+---
+ 
+A few presentations I have created, most presentations I create in work ones so I don't get to keep them here.
+
