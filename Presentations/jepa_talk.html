@@ -1270,7 +1270,7 @@ Martin O’Connor
 <p>Today we’ll use images, because you can <em>see</em> what’s going on. The same recipe carries over to the other formats.</p>
 </div>
 <aside class="notes">
-<p>The core idea doesn’t care about the format: two views of the same thing, predict one view’s embedding from the other. Check the text example before presenting: LLM-JEPA (Huang, LeCun &amp; Balestriero, 2025) pairs views such as a natural-language description and its code.</p>
+<p>The core idea doesn’t care about the format: two views of the same thing, predict one view’s embedding from the other. Text example: LLM-JEPA (Huang, LeCun &amp; Balestriero, 2025) pairs views such as a natural-language description and its code.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1303,7 +1303,7 @@ display:block!important;
 <p>How would you describe a cat to someone who has never seen one?</p>
 </div>
 <aside class="notes">
-<p>Let the audience answer: ears, whiskers, fur, four legs, tail. Nobody says “orange pixels in the middle”. Image credits: check the sources of the three photos before presenting.</p>
+<p>Let the audience answer: ears, whiskers, fur, four legs, tail. Nobody says “orange pixels in the middle”.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1412,7 +1412,7 @@ display:block!important;
 <p><span class="fragment small" data-fragment-index="3">Blue-outline strips: the student’s guesses. Orange-outline strips: the teacher’s descriptions.</span></p>
 </div></div>
 <aside class="notes">
-<p>Story adapted from DataCamp, “JEPA architecture explained”. The coloured strips are the descriptions: 8 numbers each here, hundreds or thousands in a real model. To do well, the student has to understand cats: from the body and the raised paws, it can guess that note 1 hides a head, and roughly what kind of head.</p>
+<p>Story adapted from DataCamp, “JEPA architecture explained”. The strips are the descriptions (blue outline: the student’s guesses; orange outline: the teacher’s descriptions): 8 numbers each here, hundreds or thousands in a real model. To do well, the student has to understand cats: from the body and the raised paws, it can guess that note 1 hides a head, and roughly what kind of head.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1522,7 +1522,7 @@ display:block!important;
 </figure>
 </div>
 <aside class="notes">
-<p>The red bar: the score is traced back to adjust the predictor and the student, but stops at the teacher (a “stop-gradient”). If the teacher could also move to shrink the distance, the easiest answer is for both to agree on “a thing” for everything. The dashed arrow: instead, after each step the teacher’s weights move a small way towards the student’s (in I-JEPA, keeping about 99.6% of the old teacher each time). After training we keep the student’s encoder: that’s the embedding function. The predictor is thrown away, and the teacher is just a slow copy of the student.</p>
+<p>The red bar: the score is traced back to adjust the predictor and the student, but stops at the teacher (a “stop-gradient”). If the teacher could also move to shrink the distance, the easiest answer is for both to agree on “a thing” for everything. The dashed arrow: instead, after each step the teacher’s weights move a small way towards the student’s (in I-JEPA, keeping about 99.6% of the old teacher each time). After training, I-JEPA keeps the teacher (target encoder) as the embedding function: it is a running average of the student’s weights, which smooths out step-to-step noise. The predictor is thrown away. (In our notebook there is only one encoder, used for both views, so that is the one we keep.)</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1902,7 +1902,7 @@ display:block!important;
 <p>JEPA keeps what <strong>persists</strong> across views, not what <em>we</em> care about. If both views shared a background, the background would be predictable, and the encoder would spend part of its embedding on it.</p>
 </div>
 <aside class="notes">
-<p>make_clips(…, share_background=True) gives both views the same background: a nice live experiment, shape accuracy should drop.</p>
+<p>make_clips(…, share_background=True) gives both views the same background: a nice live experiment, shape accuracy should drop (not yet tested).</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2191,7 +2191,7 @@ display:block!important;
 </table>
 <p>The projector and predictor are not saved: they were only needed for training.</p>
 <aside class="notes">
-<p>File: jepa_platonic_5solids.pt, 3.4 MB, written by the last code cell of jepa_platonic_demo.ipynb.</p>
+<p>File: jepa_platonic_5solids.pt, 3.4 MB, written by the save cell at the end of jepa_platonic_demo.ipynb (section 7).</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2278,7 +2278,7 @@ display:block!important;
 <li>Top row: dark solids on light backgrounds. Bottom row: lit solids on darker backgrounds, as in training</li>
 </ul>
 <aside class="notes">
-<p>Check before presenting: say where these images came from. Top row: the *_dark files. Bottom row: the *_light files. The results table calls them “dark on light” and “light on dark”.</p>
+<p>Where these came from: rendered with the same solid-drawing code as the training images, then tinted, resized to portrait or wide formats, padded with mirror images of themselves (the “extra copies at the edges”), and half of them inverted to give dark solids on light backgrounds. None were used in training. Top row: the *_dark files. Bottom row: the *_light files. The results table calls them “dark on light” and “light on dark”.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
