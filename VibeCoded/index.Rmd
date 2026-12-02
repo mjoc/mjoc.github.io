@@ -13,6 +13,6 @@ output:
   postcards::jolla_blue
 ---
  
-Me prompted, AI created stuff. 
+AI created stuff, as I learn prompting. 
 
-Currently vibe-coding with Claude.
+Currently coding with Claude.
